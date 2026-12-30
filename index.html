@@ -46,6 +46,32 @@ body{background:radial-gradient(ellipse at 50% -10%,#285542 0%,#0b2119 48%,#050f
  .outcome-board{padding:8px}.log{max-height:55px}
 }
 
+
+/* v0.9: real two-column game composition */
+@media (min-width:760px){
+ .shell{width:min(100%,1360px)}
+ .cardstage{grid-template-columns:minmax(280px,0.9fr) minmax(0,1.1fr);align-items:start;gap:clamp(16px,2vw,28px)}
+ .cardstage>.card{width:100%;max-width:480px;min-height:clamp(300px,42vh,430px);height:auto;padding:clamp(18px,2vw,26px)}
+ .cardstage>.card h2{font-size:clamp(30px,3vw,44px)}
+ .cardstage>.card p{font-size:clamp(13px,1.15vw,16px);line-height:1.5}
+ .card-details{min-width:0;display:flex;flex-direction:column;gap:14px;padding-top:6px}
+ .prediction-call{text-align:left;font-size:clamp(12px,1vw,14px);padding:8px 0 12px}
+ .reveal-zone{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,190px));justify-content:start;align-content:start;gap:12px;width:100%}
+ .reveal-tile{width:100%;padding:9px}
+ .reveal-tile .mini-card{aspect-ratio:3/4;min-height:170px;padding:12px 10px}
+ .mini-card b{font-size:clamp(14px,1.3vw,18px)}
+ .outcome-board{grid-column:1/-1;margin-top:2px}
+}
+@media (min-width:760px) and (orientation:landscape){
+ .cardstage{grid-template-columns:minmax(300px,0.85fr) minmax(0,1.15fr)}
+ .cardstage>.card{min-height:min(43vh,420px)}
+}
+@media (max-width:759px){
+ .cardstage{display:flex;flex-direction:column;align-items:stretch}
+ .cardstage>.card{width:min(100%,420px);align-self:center}
+ .card-details{width:100%;display:flex;flex-direction:column;gap:10px}
+ .reveal-zone{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
+}
 </style></head><body><main class="shell"><header class="brand"><div class="eyebrow">A GAME OF CHANCE</div><h1>THE DRAW</h1><div class="tag">FORTUNE FAVOURS THE BOLD</div></header>
 <section id="home" class="panel"><p class="intro">A push-your-luck drinking game for two. Draw a card, follow the instruction, and decide whether to bank your Fortune or risk it all.</p>
 <label class="field">Player one</label><input id="p1" maxlength="18" value="" placeholder="Enter player one’s name"><label class="field">Player two</label><input id="p2" maxlength="18" value="" placeholder="Enter player two’s name">
@@ -73,7 +99,7 @@ function begin(){const names=[$('p1').value.trim()||'Player One',$('p2').value.t
 function blank(){$('cardstage').innerHTML='<div class="card"><div class="meta">THE DRAW</div><div><h2>Ready?</h2><p>Draw a card to begin your turn.</p></div><div class="footcard"><span>FORTUNE FAVOURS THE BOLD</span><span>✦</span></div></div>'}
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 function personalise(text){return String(text).replace(/your opponent/gi,G.names[1-G.turn]).replace(/the other player/gi,G.names[1-G.turn]).replace(/opponent/gi,G.names[1-G.turn]).replace(/\byou\b/gi,G.names[G.turn]).replace(/\byour\b/gi,G.names[G.turn]+'’s')}
-function show(c,extra=''){const revealHtml=(G.reveals||[]).map((r,i)=>`<div class="reveal-tile"><div class="reveal-label">${i===0?'NEXT CARD':'FOLLOW-UP CARD'} · ${i+1}</div><div class="mini-card ${r.category}"><span class="mini-cat">${escapeHtml(r.category)} · ${escapeHtml(r.marker)}</span><b>${escapeHtml(r.name)}</b><span class="mini-value">LUCK ${r.luck}</span></div></div>`).join('');const prediction=G.lastPrediction?`<div class="prediction-call">${escapeHtml(G.lastPrediction.player)} picked <strong>${escapeHtml(G.lastPrediction.guess)}</strong> · ${G.lastPrediction.correct?'CORRECT':'NOT QUITE'} · Actual: <strong>${escapeHtml(G.lastPrediction.actual)}</strong></div>`:'';const drinks=G.lastDrinkDelta?`<div class="outcome-board"><div class="outcome-title">WHO DRINKS?</div>${G.names.map((n,i)=>`<div class="outcome-line"><span>${escapeHtml(n)}</span><b class="sip">${G.lastDrinkDelta[i]} sip${G.lastDrinkDelta[i]===1?'':'s'}</b></div>`).join('')}</div>`:'';$('cardstage').innerHTML=`<div class="card ${c.category}"><div class="meta">${c.category} · LUCK ${c.luck} · ${c.marker}</div><div><h2>${escapeHtml(c.name)}</h2><p class="story">${escapeHtml(personalise(c.story))}</p>${extra?`<p style="margin-top:12px;padding-top:10px;border-top:1px solid #16251d33;font-weight:700">${escapeHtml(personalise(extra))}</p>`:''}</div><div class="footcard"><span>THE DRAW · #${c.id}</span><span>✦</span></div></div>${prediction}${revealHtml?`<div class="reveal-zone">${revealHtml}</div>`:''}${drinks}`}
+function show(c,extra=''){const revealHtml=(G.reveals||[]).map((r,i)=>`<div class="reveal-tile"><div class="reveal-label">${i===0?'NEXT CARD':'FOLLOW-UP CARD'} · ${i+1}</div><div class="mini-card ${r.category}"><span class="mini-cat">${escapeHtml(r.category)} · ${escapeHtml(r.marker)}</span><b>${escapeHtml(r.name)}</b><span class="mini-value">LUCK ${r.luck}</span></div></div>`).join('');const prediction=G.lastPrediction?`<div class="prediction-call">${escapeHtml(G.lastPrediction.player)} picked <strong>${escapeHtml(G.lastPrediction.guess)}</strong> · ${G.lastPrediction.correct?'CORRECT':'NOT QUITE'} · Actual: <strong>${escapeHtml(G.lastPrediction.actual)}</strong></div>`:'';const drinks=G.lastDrinkDelta?`<div class="outcome-board"><div class="outcome-title">WHO DRINKS?</div>${G.names.map((n,i)=>`<div class="outcome-line"><span>${escapeHtml(n)}</span><b class="sip">${G.lastDrinkDelta[i]} sip${G.lastDrinkDelta[i]===1?'':'s'}</b></div>`).join('')}</div>`:'';$('cardstage').innerHTML=`<div class="card ${c.category}"><div class="meta">${c.category} · LUCK ${c.luck} · ${c.marker}</div><div><h2>${escapeHtml(c.name)}</h2><p class="story">${escapeHtml(personalise(c.story))}</p>${extra?`<p style="margin-top:12px;padding-top:10px;border-top:1px solid #16251d33;font-weight:700">${escapeHtml(personalise(extra))}</p>`:''}</div><div class="footcard"><span>THE DRAW · #${c.id}</span><span>✦</span></div></div><div class="card-details">${prediction}${revealHtml?`<div class="reveal-zone">${revealHtml}</div>`:''}</div>${drinks}`}
 function render(){if(!G)return;const p=me();$('turnLabel').textContent=G.names[G.turn].toUpperCase()+"'S TURN";$('deckCount').textContent=G.deck.length+' CARDS LEFT';$('pot').textContent=G.pot+' FORTUNE';$('drinkCount').textContent=G.totalDrinks+' sip units';$('scores').innerHTML=G.players.map((x,i)=>`<div class="score ${i===G.turn?'active':''}"><div class="name">${escapeHtml(G.names[i])}</div><strong>${x.score}</strong><div class="stat">FORTUNE · PROTECTION ${x.shield} · DRINKS ${x.drinks}</div></div>`).join('');$('pendingNotice').classList.toggle('hidden',!G.pending);$('draw').disabled=!!G.current||G.ended||G.pending||!G.deck.length;$('bank').disabled=!G.current||G.ended||G.pending;$('press').disabled=!G.current||G.ended||G.pending||me().mustBank;$('next').disabled=!G.ended||G.pending}
 function choose(title,options,help='Choose an option. The next card will reveal the result.') {return new Promise(resolve=>{$('choiceTitle').textContent=title;$('choiceHelp').textContent=help;const box=$('choiceButtons');box.innerHTML='<div class="deck-preview" aria-hidden="true"><span>?</span></div><div class="deck-caption">THE NEXT CARD IS HIDDEN</div>';options.forEach(option=>{const b=document.createElement('button');b.className='btn';b.type='button';b.textContent=option.label;b.onclick=()=>{$('choiceModal').classList.add('hidden');resolve(option.value)};box.appendChild(b)});$('choiceModal').classList.remove('hidden')})}
 function takeNext(){if(!G.deck.length)return null;const c=G.deck.pop();G.discard.push(c);if(G.reveals)G.reveals.push(c);return c}
