@@ -9,6 +9,43 @@ body{background:radial-gradient(ellipse at 50% -10%,#285542 0%,#0b2119 48%,#050f
 .brand{padding:12px 0 18px}.brand h1{text-shadow:0 5px 24px #0008}.panel{box-shadow:0 18px 48px #0005}.scores{gap:12px}.score{position:relative;overflow:hidden;background:linear-gradient(145deg,#102b21,#071b14);transition:border-color .25s,transform .25s}.score.active{border-color:var(--gold);box-shadow:inset 0 0 0 1px #e3c47733}.score.active:after{content:"PLAYING";position:absolute;right:9px;top:9px;color:var(--gold);font:700 8px system-ui;letter-spacing:.12em}.score strong{font-size:34px}.potrow{padding:4px 2px 8px}.cardstage{gap:12px;flex-direction:column;align-items:center;padding:18px 0 12px}.card{position:relative;width:min(100%,360px);min-height:300px;border:7px solid #fff9;border-radius:19px;padding:20px;background:linear-gradient(150deg,#fff9eb,#e6dac0);box-shadow:0 20px 42px #0008;animation:cardEnter .48s cubic-bezier(.2,.8,.2,1) both}.card:before{content:"";position:absolute;inset:8px;border:1px solid #16251d25;border-radius:9px;pointer-events:none}.card h2{font-size:clamp(28px,8vw,36px)}.card p{font-size:14px}.card .meta{font-weight:800;letter-spacing:.16em}.card.Fortune{border-top:9px solid #438b64}.card.Gamble{border-top:9px solid #d1a23f}.card.Duel{border-top:9px solid #5488bc}.card.Trouble{border-top:9px solid #c4514b}.card.Chaos{border-top:9px solid #59636b}@keyframes cardEnter{from{opacity:0;transform:translateY(22px) rotateX(12deg) scale(.94)}to{opacity:1;transform:none}}
 .reveal-zone{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px;margin:2px 0 4px}.reveal-tile{min-width:0;background:#081d16;border:1px solid var(--line);border-radius:13px;padding:10px;text-align:center;animation:flipIn .65s cubic-bezier(.2,.8,.2,1) both}.reveal-tile .mini-card{width:100%;aspect-ratio:3/4;border-radius:9px;background:linear-gradient(145deg,#f8f0df,#d9c9a9);color:#15271d;display:flex;flex-direction:column;justify-content:space-between;padding:10px 8px;border:4px solid #fff9;box-shadow:0 8px 18px #0005}.mini-card.Fortune{border-top:6px solid #438b64}.mini-card.Gamble{border-top:6px solid #d1a23f}.mini-card.Duel{border-top:6px solid #5488bc}.mini-card.Trouble{border-top:6px solid #c4514b}.mini-card.Chaos{border-top:6px solid #59636b}.mini-card .mini-cat{font:800 8px system-ui;letter-spacing:.12em;text-transform:uppercase}.mini-card b{font:700 14px Georgia;line-height:1.1}.mini-card .mini-value{font:800 11px system-ui}.reveal-tile .reveal-label{font:700 9px system-ui;letter-spacing:.12em;color:var(--gold);margin-bottom:7px;text-transform:uppercase}@keyframes flipIn{0%{opacity:0;transform:rotateY(88deg) scale(.86)}65%{transform:rotateY(-8deg)}100%{opacity:1;transform:rotateY(0) scale(1)}}
 .outcome-board{width:100%;border:1px solid #b99a5a66;background:linear-gradient(145deg,#183b2c,#0b2119);border-radius:14px;padding:13px;animation:cardEnter .4s ease both}.outcome-title{font:800 10px system-ui;letter-spacing:.16em;color:var(--gold);margin-bottom:9px}.outcome-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #ffffff12;font:12px system-ui}.outcome-line b{font-size:14px}.outcome-line .sip{color:#f1cf80;font-weight:800}.prediction-call{font:11px system-ui;color:var(--muted);text-align:center;padding:5px}.prediction-call strong{color:var(--cream)}.actions{gap:10px}.btn{min-height:48px;cursor:pointer;transition:transform .15s,filter .15s}.btn:active{transform:scale(.98)}.btn:disabled{cursor:not-allowed}.deck-preview{width:92px;height:122px;margin:12px auto 4px;border-radius:11px;border:5px solid #f7f1e5;background:repeating-linear-gradient(135deg,#173d2d 0 7px,#214b38 7px 14px);box-shadow:0 8px 20px #0006;display:grid;place-items:center;transform:rotate(-4deg);animation:cardEnter .35s ease both}.deck-preview span{font:700 27px Georgia;color:#e3c477;border:1px solid #e3c47788;border-radius:50%;width:48px;height:48px;display:grid;place-items:center}.deck-caption{text-align:center;font:800 9px system-ui;letter-spacing:.18em;color:var(--gold);margin:0 0 8px}.choiceButtons{gap:10px}.choiceButtons .btn{border:1px solid #d7b56d66;background:linear-gradient(145deg,#1d4433,#10281e);color:var(--cream);font-size:15px;min-height:62px}.choiceButtons .btn:focus-visible,.btn:focus-visible{outline:3px solid #f2d58d;outline-offset:3px}.modal{backdrop-filter:blur(8px)}.modal .panel{border-color:#557b65}.modal h2{font-size:28px}.log{max-height:100px}@media(min-width:600px){.card{min-height:330px}.reveal-zone{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* v0.8 responsive card layout */
+.shell{width:min(100%,1120px);padding-left:clamp(12px,2vw,24px);padding-right:clamp(12px,2vw,24px)}
+#game{min-width:0}.cardstage{width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+.cardstage>.card{width:100%;max-width:none;min-width:0;min-height:clamp(220px,34vh,310px)}
+.reveal-zone{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0;margin:0}
+.reveal-tile{padding:7px;min-width:0}.reveal-tile .mini-card{aspect-ratio:5/4;padding:8px 7px;border-width:3px}.mini-card b{font-size:clamp(12px,2vw,16px)}
+.outcome-board{min-width:0}.card h2{overflow-wrap:anywhere}.card p{overflow-wrap:anywhere}
+@media(min-width:760px){
+ .shell{padding-top:14px}.brand{padding:4px 0 12px}.brand h1{font-size:48px}
+ .cardstage{grid-template-columns:minmax(230px,.85fr) minmax(0,1.35fr);gap:14px}
+ .cardstage>.card{min-height:300px;height:100%;padding:17px}
+ .reveal-zone{grid-template-columns:repeat(auto-fit,minmax(115px,1fr));align-content:start}
+ .reveal-tile .mini-card{aspect-ratio:3/4;padding:9px 7px}
+ .outcome-board{grid-column:1/-1}
+}
+@media(min-width:760px) and (orientation:landscape){
+ .cardstage{grid-template-columns:minmax(210px,.75fr) minmax(0,1.5fr);}
+ .reveal-zone{grid-template-columns:repeat(3,minmax(0,1fr));}
+ .cardstage>.card{min-height:min(42vh,300px)}
+ .reveal-tile .mini-card{aspect-ratio:4/5}
+}
+@media(max-width:420px){
+ .shell{padding:8px 10px calc(16px + env(safe-area-inset-bottom))}.brand{padding:4px 0 10px}.brand h1{font-size:38px}.brand .tag{font-size:9px}
+ .panel{padding:13px}.scores{gap:7px;margin:8px 0}.score{padding:8px}.score strong{font-size:27px}
+ .cardstage{padding:9px 0}.cardstage>.card{min-height:220px;padding:15px}.card h2{font-size:27px;margin:9px 0}.card p{font-size:12px;line-height:1.4}
+ .reveal-zone{gap:6px}.reveal-tile{padding:5px}.reveal-tile .reveal-label{font-size:8px;margin-bottom:4px}.reveal-tile .mini-card{aspect-ratio:5/4;padding:6px}.mini-card .mini-cat{font-size:7px}.mini-card b{font-size:12px}.mini-card .mini-value{font-size:9px}
+ .outcome-board{padding:10px}.actions{gap:7px}.btn{padding:12px 8px;font-size:10px;min-height:44px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .shell{padding-top:4px;padding-bottom:8px}.brand{padding:0 0 5px}.brand h1{font-size:32px;margin:2px}.brand .eyebrow,.brand .tag{font-size:8px}
+ .scores{margin:5px 0;gap:6px}.score{padding:5px 8px}.score strong{font-size:22px;margin:0}.stat{font-size:8px}
+ .cardstage{padding:5px 0;gap:8px}.cardstage>.card{min-height:190px;padding:12px}.card h2{font-size:22px;margin:7px 0}.card p{font-size:11px;line-height:1.3}
+ .reveal-zone{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.reveal-tile{padding:5px}.reveal-tile .mini-card{aspect-ratio:4/3;padding:6px}.mini-card b{font-size:11px}
+ .outcome-board{padding:8px}.log{max-height:55px}
+}
+
 </style></head><body><main class="shell"><header class="brand"><div class="eyebrow">A GAME OF CHANCE</div><h1>THE DRAW</h1><div class="tag">FORTUNE FAVOURS THE BOLD</div></header>
 <section id="home" class="panel"><p class="intro">A push-your-luck drinking game for two. Draw a card, follow the instruction, and decide whether to bank your Fortune or risk it all.</p>
 <label class="field">Player one</label><input id="p1" maxlength="18" value="" placeholder="Enter player one’s name"><label class="field">Player two</label><input id="p2" maxlength="18" value="" placeholder="Enter player two’s name">
